@@ -1,0 +1,43 @@
+task: segmentation_only
+device: auto
+
+model:
+  num_classes: 11
+  in_channels: 3
+  base_channels: 16
+  decoder_channels: 32
+
+dataset:
+  label_schema: unified_surface_v1
+  image_size: [128, 192]
+  dense_sources: ["rugd", "rellis3d"]
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+  rscd_aux:
+    enabled: false
+    reason: "RSCD is patch/image-level surface_aux supervision and is not used as dense mask GT in this baseline."
+
+loss:
+  name: cross_entropy
+  ignore_index: 0
+  aux_loss_enabled: false
+
+optimizer:
+  name: adamw
+  lr: 0.001
+  weight_decay: 0.0001
+
+train:
+  batch_size: 2
+  num_workers: 0
+  pin_memory: false
+  max_steps: 1000
+
+eval:
+  batch_size: 2
+  num_workers: 0
+  pin_memory: false
+  limit_batches: 2
+
+outputs:
+  checkpoint_dir: outputs/checkpoints/segmentation_baseline

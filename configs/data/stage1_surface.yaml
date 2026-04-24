@@ -1,0 +1,55 @@
+dataset_root: data/
+manifest_train: data_manifest/train.jsonl
+manifest_val: data_manifest/val.jsonl
+manifest_test: data_manifest/test.jsonl
+surface_label_schema: unified_surface_v1
+num_seg_classes: 11
+ignore_label_id: 0
+surface_labels:
+  0: ignore
+  1: asphalt
+  2: concrete
+  3: dirt
+  4: mud
+  5: gravel
+  6: sand
+  7: grass
+  8: snow
+  9: ice
+  10: water
+rugd:
+  image_root: data/RUGD/RUGD_frames-with-annotations
+  annotation_root: data/RUGD/RUGD_annotations
+  colormap_path: data/RUGD/RUGD_annotations/RUGD_annotation-colormap.txt
+  decode_chain:
+    - rgb_mask
+    - rugd_class_id_mask
+    - unified_surface_mask
+  unknown_color_fallback: ignore
+  unknown_color_warning: true
+rscd:
+  root: data/RSCD/RSCD dataset-1million
+  task_positioning: surface_aux
+  seg_label_path: null
+  split_dirs:
+    train: train
+    val: vali_20k
+    test: test_50k
+rellis3d:
+  root: data/RELLIS_3D
+  image_dirname: pylon_camera_node
+  label_id_dirname: pylon_camera_node_label_id
+  label_color_dirname: pylon_camera_node_label_color
+  label_source: label_id
+  label_color_usage: debug_visualization_only
+manifest:
+  schema_path: schemas/manifest_schema.json
+  required_fields:
+    - sample_id
+    - source
+    - split
+    - image_path
+    - seg_label_path
+    - valid_tasks
+    - original_size
+    - meta

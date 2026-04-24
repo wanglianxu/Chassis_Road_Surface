@@ -1,0 +1,16 @@
+name: segmentation_baseline
+description: Stage-1 SegFormer-style/FPN-lite surface segmentation baseline
+input:
+  image: "[B, 3, H, W]"
+output:
+  surface_logits: "[B, 11, H, W]"
+model:
+  num_classes: 11
+  in_channels: 3
+  base_channels: 16
+  decoder_channels: 32
+stage1_boundary:
+  no_risk_score: true
+  no_severity_regression: true
+  no_multimodal_fusion: true
+  no_stage2_sidecar: true

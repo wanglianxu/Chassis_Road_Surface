@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Local datasets and generated manifests are reproducible / machine-local.
+/data/
+/data_manifest/
+/tmp_manifest*/
+
+outputs/
+checkpoints/
+*.onnx
+*.engine
